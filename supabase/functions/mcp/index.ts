@@ -121,7 +121,7 @@ var search_exhibitions_default = defineTool3({
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: async ({ query, museum_id, on_date, limit }) => {
-    let q = supabaseAnon().from("exhibitions").select("exhibition_id, museum_id, exhibition_name, start_date, end_date, official_url, short_description, museums!inner(name, city, country)").limit(limit ?? 20);
+    let q = supabaseAnon().from("exhibitions").select("exhibition_id, museum_id, exhibition_name, start_date, end_date, official_url, short_description").limit(limit ?? 20);
     if (query) q = q.ilike("exhibition_name", `%${query}%`);
     if (museum_id) q = q.eq("museum_id", museum_id);
     if (on_date) {
@@ -130,8 +130,15 @@ var search_exhibitions_default = defineTool3({
     }
     const { data, error } = await q;
     if (error) throw new ToolError3(error.message);
+    const museumIds = [...new Set((data ?? []).map((e) => e.museum_id).filter(Boolean))];
+    const museums = /* @__PURE__ */ new Map();
+    if (museumIds.length > 0) {
+      const { data: museumRows, error: museumError } = await supabaseAnon().from("museums").select("museum_id, name, city, country").in("museum_id", museumIds);
+      if (museumError) throw new ToolError3(museumError.message);
+      for (const museum of museumRows ?? []) museums.set(museum.museum_id, museum);
+    }
     const exhibitions = (data ?? []).map((e) => {
-      const m = e.museums;
+      const m = museums.get(e.museum_id);
       return {
         exhibition_id: e.exhibition_id,
         museum_id: e.museum_id,
