@@ -1,3 +1,4 @@
+import { MAP_TILE_URL, MAP_TILE_ATTRIBUTION } from '@/lib/mapTiles';
 import { useMemo } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Polyline, useMap } from 'react-leaflet';
 import L from 'leaflet';
@@ -107,8 +108,8 @@ export function JourneyMap({ movements, museumMap, homeMuseum }: Props) {
     <div className="relative" style={{ height: '100%', width: '100%' }}>
       <MapContainer center={center} zoom={4} style={{ height: '100%', width: '100%' }} scrollWheelZoom>
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
-          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+          attribution={MAP_TILE_ATTRIBUTION}
+          url={MAP_TILE_URL}
         />
         {allPoints.length > 1 && <FitBounds points={allPoints} />}
 

@@ -1,3 +1,4 @@
+import { MAP_TILE_URL, MAP_TILE_ATTRIBUTION } from '@/lib/mapTiles';
 import { useMemo, useState } from 'react';
 import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
@@ -142,8 +143,8 @@ export function MuseumBalanceView({ movements, museumMap, artworks }: Props) {
       <div className="rounded-xl border border-border/60 overflow-hidden relative" style={{ height: isMobile ? 350 : 480 }}>
         <MapContainer center={[48, 2]} zoom={4} style={{ height: '100%', width: '100%' }} scrollWheelZoom>
           <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
-            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+            attribution={MAP_TILE_ATTRIBUTION}
+            url={MAP_TILE_URL}
           />
           {allPoints.length > 1 && <FitBounds points={allPoints} />}
 

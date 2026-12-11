@@ -1,3 +1,4 @@
+import { MAP_TILE_URL, MAP_TILE_ATTRIBUTION } from '@/lib/mapTiles';
 import { useMemo, useState, useCallback, useRef, useEffect } from 'react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet';
@@ -311,7 +312,7 @@ export function FlowOverTimeView({ movements, museumMap, artworks, onArtworkSele
       {/* Time-filtered corridor map */}
       <div className="rounded-xl border border-border/60 overflow-hidden relative" style={{ height: isMobile ? 320 : 460 }}>
         <MapContainer center={center} zoom={4} style={{ height: '100%', width: '100%' }} scrollWheelZoom>
-          <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>' url="https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png" />
+          <TileLayer attribution={MAP_TILE_ATTRIBUTION} url={MAP_TILE_URL} />
           {allPoints.length > 1 && <FitBounds points={allPoints} />}
           <MapFocusController corridor={hoveredCorridorInfo} allPoints={allPoints} />
 

@@ -1,3 +1,4 @@
+import { MAP_TILE_URL, MAP_TILE_ATTRIBUTION } from '@/lib/mapTiles';
 import { useMemo, useState, useCallback, useRef, useEffect } from 'react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { MapContainer, TileLayer, CircleMarker, Popup, useMap } from 'react-leaflet';
@@ -306,7 +307,7 @@ export function ArtistOverviewView({ movements, museumMap, artworks, onDrillDown
         <div className={cn("rounded-xl border border-border/60 overflow-hidden relative", isMobile ? '' : 'col-span-3')}
           style={{ height: isMobile ? 350 : 540 }}>
           <MapContainer center={center} zoom={4} style={{ height: '100%', width: '100%' }} scrollWheelZoom>
-            <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>' url="https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png" />
+            <TileLayer attribution={MAP_TILE_ATTRIBUTION} url={MAP_TILE_URL} />
             {allPoints.length > 1 && <FitBounds points={allPoints} />}
             <MapHoverFocus corridor={highlightedCorridorData} allPoints={allPoints} />
 

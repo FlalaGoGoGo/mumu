@@ -1,5 +1,7 @@
 # Selected security findings
 
+- [x] Restore map basemaps across all 14 Leaflet map surfaces; desktop and mobile homepage tests confirm real tiles and museum markers load without runtime errors. Unrelated security changes remain pending.
+
 - [ ] Protect catalog imports and image fetches — awaiting approval to restrict trusted sources and privileged access.
 - [ ] Replace header-based visitor ownership with verified accounts — awaiting approval; legacy guest records cannot safely be assigned to accounts.
 - [ ] Replace avatar edit/delete permissions with verified ownership — awaiting approval because guest avatar changes would stop working.

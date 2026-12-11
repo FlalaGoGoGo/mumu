@@ -1,3 +1,4 @@
+import { MAP_TILE_URL, MAP_TILE_OPTIONS } from '@/lib/mapTiles';
 import { useEffect, useRef, useCallback } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -96,10 +97,7 @@ export function PassportVisitedMap({ museums }: PassportVisitedMapProps) {
       worldCopyJump: true,
     });
 
-    L.tileLayer(
-      'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-      { subdomains: 'abcd', maxZoom: 19 }
-    ).addTo(map);
+    L.tileLayer(MAP_TILE_URL, MAP_TILE_OPTIONS).addTo(map);
 
     map.on('zoomend', () => updateHeatParams(map));
 

@@ -1,3 +1,4 @@
+import { MAP_TILE_URL, MAP_TILE_OPTIONS } from '@/lib/mapTiles';
 import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import { useLanguage } from '@/lib/i18n';
@@ -32,10 +33,7 @@ export function MiniMap({ mainMap }: MiniMapProps) {
     });
 
     // Add tile layer with muted styling
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
-      maxZoom: 19,
-    }).addTo(miniMap);
+    L.tileLayer(MAP_TILE_URL, MAP_TILE_OPTIONS).addTo(miniMap);
 
     // Create viewport rectangle
     const bounds = mainMap.getBounds();
