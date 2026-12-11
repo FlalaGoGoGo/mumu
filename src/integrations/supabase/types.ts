@@ -27,6 +27,7 @@ export type Database = {
           title: string
           year: string | null
         }
+        ComputedFields: never
         Insert: {
           artic_id: string
           artist?: string | null
@@ -66,6 +67,7 @@ export type Database = {
           short_description: string | null
           start_date: string | null
         }
+        ComputedFields: never
         Insert: {
           cover_image_url?: string | null
           created_at?: string | null
@@ -110,6 +112,7 @@ export type Database = {
           tags: string | null
           website_url: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           city: string
@@ -160,6 +163,7 @@ export type Database = {
           tags: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -198,6 +202,7 @@ export type Database = {
           source_image_url: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -229,6 +234,7 @@ export type Database = {
           meta: Json | null
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_date?: string
@@ -258,6 +264,7 @@ export type Database = {
           id: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           artic_id?: string | null
           completed_at?: string | null
@@ -305,6 +312,7 @@ export type Database = {
           visit_reminders: boolean
           visit_style: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -363,6 +371,7 @@ export type Database = {
           session_id: string
           visited_at: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           museum_id?: string | null
