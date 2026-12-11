@@ -1,0 +1,2 @@
+ALTER POLICY "Service role can delete artwork images" ON storage.objects TO service_role USING (bucket_id = 'artwork-images');
+ALTER POLICY "Service role can update artwork images" ON storage.objects TO service_role USING (bucket_id = 'artwork-images') WITH CHECK (bucket_id = 'artwork-images');

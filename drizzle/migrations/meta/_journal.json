@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797028863897,
+      "tag": "0000_restrict_selected_artwork_cache_mutations",
+      "breakpoints": true
+    }
+  ]
+}
